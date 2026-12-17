@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hecelltype"
+version = "0.1.0"
+description = "Cell-centred H&E features and spatial classification"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "Pillow>=9.5", "h5py>=3.8", "torch>=2.2", "pandas>=1.5"]
+
+[project.optional-dependencies]
+encoder = ["timm==1.0.24", "torchvision>=0.17"]
+segment = ["stardist>=0.9.1,<1", "csbdeep>=0.8", "tensorflow>=2.15,<2.16", "numpy<2"]
+tiff = ["tifffile>=2024.2,<=2025.5.10", "zarr>=2.16,<3", "imagecodecs>=2024.1"]
+test = ["pytest>=7"]
+
+[project.scripts]
+hecelltype = "hecelltype.cli:main"
+
+[tool.setuptools]
+packages = ["hecelltype"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
